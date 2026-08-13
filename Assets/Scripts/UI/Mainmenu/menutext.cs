@@ -78,9 +78,12 @@ public class menutext : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
         chapterPanel.SetActive(true);
 
-        foreach (GameObject chapter in chapterObjects)
+        if (chapterObjects != null)
         {
-            chapter.SetActive(false);
+            foreach (GameObject chapter in chapterObjects)
+            {
+                chapter.SetActive(false);
+            }
         }
 
         if (showRoutine != null)
@@ -105,9 +108,12 @@ public class menutext : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         chapterLayout.preferredHeight = 0;
         chapterRect.sizeDelta = new Vector2(chapterRect.sizeDelta.x, 0);
 
-        foreach (GameObject chapter in chapterObjects)
+        if (chapterObjects != null)
         {
-            chapter.SetActive(false);
+            foreach (GameObject chapter in chapterObjects)
+            {
+                chapter.SetActive(false);
+            }
         }
 
         chapterPanel.SetActive(false);
@@ -140,6 +146,9 @@ public class menutext : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     IEnumerator ShowChapters()
     {
+        if (chapterObjects == null)
+            yield break;
+
         foreach (GameObject chapter in chapterObjects)
         {
             chapter.SetActive(true);

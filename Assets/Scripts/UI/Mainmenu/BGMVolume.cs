@@ -25,9 +25,6 @@ public class BGMVolume : MonoBehaviour
         PlayerPrefs.Save();
 
         VolumeNemo();
-
-        //나중에 BGM 파일이 생기면 이 값을 연결하면 됨
-        float realVolume = currentVolume / 10f;
     }
 
     private void VolumeNemo()
@@ -44,9 +41,6 @@ public class BGMVolume : MonoBehaviour
             }
         }
     }
-
-
-
 
     public void ToggleVolume()
     {

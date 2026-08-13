@@ -28,6 +28,10 @@ public class HP : MonoBehaviour
     public float shakesecond = 0.4f;
     public float shake = 12f;
 
+    [Header("HP 효과음")]
+    public AudioSource audioSource;
+    public AudioClip damageSound;
+
     private Sprite currentheart;
 
     private bool Damage = false; //지금 흔들리고 있는지 확인
@@ -52,14 +56,14 @@ public class HP : MonoBehaviour
 
     void Update()
     {
-        // 테스트하려고 해둔것!!
-        // 숫자 1을 누르면 HP 1 감소
+        //테스트하려고 해둔것!!
+        //숫자 1을 누르면 HP 1 감소
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             TakeDamage(1);
         }
 
-        // 숫자 2를 누르면 HP 2 감소
+        //숫자 2를 누르면 HP 2 감소
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             TakeDamage(2);
@@ -94,6 +98,11 @@ public class HP : MonoBehaviour
             currentHP = 0;
         }
 
+        if (audioSource != null && damageSound != null)
+        {
+            audioSource.PlayOneShot(damageSound);
+        }
+
         ShowDamageEffect();
 
         StartCoroutine(DamageHeartRoutine(previousHP, currentHP));
@@ -111,6 +120,11 @@ public class HP : MonoBehaviour
 
     IEnumerator DamageEffectRoutine()
     {
+        if (damageImage == null)
+        {
+            yield break;
+        }
+
         Color effectColor = damageImage.color;
 
         effectColor.a = 1f;

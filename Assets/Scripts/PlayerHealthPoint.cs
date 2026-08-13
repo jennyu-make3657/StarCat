@@ -9,8 +9,8 @@ public class PlayerHealthPoint : MonoBehaviour
     public float damage1 = 1.0f;
 
     [Header("Invincibility Settings")]
-    public float invincibilityTime = 1.0f; // µ¥¹ÌÁö ÈÄ ¹«Àû ½Ã°£
-    public float blinkInterval = 0.1f;    // ±ôºýÀÌ´Â ¼Óµµ
+    public float invincibilityTime = 1.0f; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½
+    public float blinkInterval = 0.1f;    // ï¿½ï¿½ï¿½ï¿½ï¿½Ì´ï¿½ ï¿½Óµï¿½
     public Sprite die;
 
     private bool isInvincible = false;
@@ -18,6 +18,12 @@ public class PlayerHealthPoint : MonoBehaviour
 
     [Header("UI Elements")]
     public GameObject gameOverPanel; 
+    
+    [Header("Audio")]
+    public AudioSource audio;
+    public AudioClip hit;
+    public AudioClip cat;
+    public AudioClip gameoverAudio;
 
     void Start()
     {
@@ -25,7 +31,7 @@ public class PlayerHealthPoint : MonoBehaviour
         gameOverPanel.SetActive(false); 
     }
 
-    private void OnTriggerEnter2D(Collider2D collision) // Ãæµ¹
+    private void OnTriggerEnter2D(Collider2D collision) // ï¿½æµ¹
     {
         
         if (collision.CompareTag("Enemy") && !isInvincible)
@@ -38,6 +44,7 @@ public class PlayerHealthPoint : MonoBehaviour
     {
         hp -= damage1;
         Debug.Log("Player HealthPoint: " + hp);
+        StartCoroutine(DamageSound());
 
         if (hp <= 0)
         {
@@ -45,7 +52,7 @@ public class PlayerHealthPoint : MonoBehaviour
         }
         else
         {
-            // ÇÇ°Ý »óÅÂ
+            // ï¿½Ç°ï¿½ ï¿½ï¿½ï¿½ï¿½
             StartCoroutine(OnDamageRoutine());
         }
     }
@@ -82,6 +89,8 @@ public class PlayerHealthPoint : MonoBehaviour
 
     void Die()
     {
+        audio.PlayOneShot(gameoverAudio);
+
         Debug.Log("Game Over!");
         spriteRenderer.sprite = die;
 
@@ -106,5 +115,12 @@ public class PlayerHealthPoint : MonoBehaviour
     {
         yield return new WaitForSeconds(2);
         gameOverPanel.SetActive(true);
+    }
+
+    IEnumerator DamageSound()
+    {
+        audio.PlayOneShot(hit);
+        yield return new WaitForSeconds(0.05f);
+        audio.PlayOneShot(cat);
     }
 }
