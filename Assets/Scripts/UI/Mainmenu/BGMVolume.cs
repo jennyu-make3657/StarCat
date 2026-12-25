@@ -11,20 +11,17 @@ public class BGMVolume : MonoBehaviour
     public GameObject volumepanel;
     public Toggle BGMtoggle;
 
-    private void Start()
+    public void RestoreAudio(int volume, bool musicEnabled)
     {
-        currentVolume = PlayerPrefs.GetInt("BGMVolume", currentVolume);
+        currentVolume = volume;
+        if (BGMtoggle) BGMtoggle.SetIsOnWithoutNotify(musicEnabled);
+        if (volumepanel) volumepanel.SetActive(musicEnabled);
         VolumeNemo();
     }
 
     public void SetVolume(int volume)
     {
-        currentVolume = Mathf.Clamp(volume, 0, 10);
-
-        PlayerPrefs.SetInt("BGMVolume", currentVolume);
-        PlayerPrefs.Save();
-
-        VolumeNemo();
+        SettingManager.Instance.SaveAudio(volume, SettingManager.Instance.MusicEnabled);
     }
 
     private void VolumeNemo()
@@ -44,6 +41,6 @@ public class BGMVolume : MonoBehaviour
 
     public void ToggleVolume()
     {
-        volumepanel.SetActive(BGMtoggle.isOn);
+        SettingManager.Instance.SaveAudio(currentVolume, BGMtoggle.isOn);
     }
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 using TMPro;
-using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class Mainmenu : MonoBehaviour
 {
@@ -8,6 +8,7 @@ public class Mainmenu : MonoBehaviour
     public GameObject chapterPanel;
     public TextMeshProUGUI[] chapterTexts;
 
+    public Button startButton, continueButton;
     public int selectChapter = 1;
     public int unlockChapter = 1; //현재 열린 챕터 저장
 
@@ -15,26 +16,18 @@ public class Mainmenu : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f;
+        unlockChapter = StageProgress.Available;
+        startButton.onClick.AddListener(ClickStart);
+        continueButton.onClick.AddListener(ClickContinue);
+        continueButton.interactable = StageProgress.HasSave;
         chapterPanel.SetActive(false);
         optionPanel.SetActive(false);
-        AA();
+        RefreshChapterLabels();
     }
 
-    void Update()
-    {
-    
-    }
-
-    public void ClickStart()
-    {
-        
-    }
-
-    public void ClickContinue()
-    {
-        chapterPanel.SetActive(false);
-        optionPanel.SetActive(false);
-    }
+    public void ClickStart() => GameFlow.Load(GameFlow.Intro);
+    public void ClickContinue() => StageProgress.Play(StageProgress.Available);
 
     public void ClickOption()
     {
@@ -57,24 +50,16 @@ public class Mainmenu : MonoBehaviour
         }
 
         selectChapter = chapterNumber;
-        AA();
-        LoadSelectChapeterScene(chapterNumber);
-
+        RefreshChapterLabels();
+        StageProgress.Play(chapterNumber);
     }
 
-    void LoadSelectChapeterScene(int chapterNumber)
-    {
-        // Load the scene corresponding to the selected chapter
-        // Example: SceneManager.LoadScene("Chapter" + chapterNumber);
-        string sceneName = "Stage" + chapterNumber; //우리가 챕터를 Stage1, Stage2, Stage3... 이런식으로 만들었기 때문에 이렇게 씀 Chapter 1이 아니라
-        SceneManager.LoadScene(sceneName);
-    }
-
-    void AA()
+    void RefreshChapterLabels()
     {
         for(int i = 0; i < chapterTexts.Length; i++)
         {
             int chapterNumber = i + 1;
+            if (chapterNumber > 2) { chapterTexts[i].gameObject.SetActive(false); continue; }
             chapterTexts[i].alpha = chapterNumber > unlockChapter ? 0.3f : 1f;
         }
     }

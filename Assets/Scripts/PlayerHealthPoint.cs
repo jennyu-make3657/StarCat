@@ -9,8 +9,8 @@ public class PlayerHealthPoint : MonoBehaviour
     public float damage1 = 1.0f;
 
     [Header("Invincibility Settings")]
-    public float invincibilityTime = 1.0f; // ������ �� ���� �ð�
-    public float blinkInterval = 0.1f;    // �����̴� �ӵ�
+    public float invincibilityTime = 1.0f; // 피격 후 무적 시간(초)
+    public float blinkInterval = 0.1f; // 무적 상태에서 깜빡이는 간격(초)
     public Sprite die;
 
     private bool isInvincible = false;
@@ -20,7 +20,7 @@ public class PlayerHealthPoint : MonoBehaviour
     public GameObject gameOverPanel; 
     
     [Header("Audio")]
-    public AudioSource audio;
+    public new AudioSource audio;
     public AudioClip hit;
     public AudioClip cat;
     public AudioClip gameoverAudio;
@@ -31,10 +31,10 @@ public class PlayerHealthPoint : MonoBehaviour
         gameOverPanel.SetActive(false); 
     }
 
-    private void OnTriggerEnter2D(Collider2D collision) // �浹
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         
-        if (collision.CompareTag("Enemy") && !isInvincible)
+        if (hp > 0 && collision.CompareTag("Enemy") && !isInvincible)
         {
             TakeDamage();
         }
@@ -52,7 +52,7 @@ public class PlayerHealthPoint : MonoBehaviour
         }
         else
         {
-            // �ǰ� ����
+            // 피격 후 잠시 무적 상태로 전환
             StartCoroutine(OnDamageRoutine());
         }
     }
@@ -89,12 +89,14 @@ public class PlayerHealthPoint : MonoBehaviour
 
     void Die()
     {
-        audio.PlayOneShot(gameoverAudio);
+        hp = 0;
+        if (audio && gameoverAudio) audio.PlayOneShot(gameoverAudio);
 
         Debug.Log("Game Over!");
         spriteRenderer.sprite = die;
 
-        GetComponent<PlayerMove>().enabled = false;
+        if (TryGetComponent(out PlayerMove mover)) mover.enabled = false;
+        if (TryGetComponent(out Stage2PlayerMove second)) second.enabled = false;
 
         EnemySpawner[] spawners = FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
         foreach (EnemySpawner spawner in spawners)

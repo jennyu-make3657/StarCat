@@ -1,27 +1,23 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class PlayerMove: MonoBehaviour
 {
     public float moveSpeed = 5f;
-    private Vector2 moveInput;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private InputAction move;
+    void OnEnable()
     {
-
+        move = InputSystem.actions.FindAction("Player/Move", true);
+        move.Enable();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
-
-        moveInput = new Vector2(h, v).normalized;
+        Vector2 moveInput = move.ReadValue<Vector2>().normalized;
 
         transform.Translate(moveInput * moveSpeed * Time.deltaTime);
 
-        // È­¸é ¹Û Á¦ÇÑ
+        // í™”ë©´ ë°– ì œí•œ
         float clampedX = Mathf.Clamp(transform.position.x, -8.5f, 8.5f);
         float clampedY = Mathf.Clamp(transform.position.y, -4.5f, 4.5f);
         transform.position = new Vector2(clampedX, clampedY);

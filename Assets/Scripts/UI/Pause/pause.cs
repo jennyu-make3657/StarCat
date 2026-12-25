@@ -16,7 +16,7 @@ public class pause : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (KeyManager.Pressed(KeyUI.KeyType.SkipPause))
         {
             if (p)
             {
@@ -46,12 +46,12 @@ public class pause : MonoBehaviour
     public void Restart()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        GameFlow.Load(SceneManager.GetActiveScene().name);
     }
 
     public void GoGoMainMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+        GameFlow.Load(mainMenuSceneName);
     }
 }
